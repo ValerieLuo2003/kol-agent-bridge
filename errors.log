@@ -1,0 +1,5 @@
+{"code": "missing_field", "ref": "E01", "source": "gateway"}
+{"code": "json_parse_error", "ref": "E02", "source": "gateway"}
+{"code": "HTTP_429", "ref": "E03", "retry_after_seconds": 30, "source": "gateway"}
+{"code": "HTTP_401", "ref": "E04", "source": "gateway"}
+{"code": "HTTP_403", "ref": "E05", "source": "gateway"}

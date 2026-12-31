@@ -1,0 +1,45 @@
+{
+  "creators": [
+    {"creatorId":"C01","name":"Luna Studio","platform":"TikTok","region":"US","language":"en","skinTone":"S1","gender":"F","followers":180000,"avgViews":92000,"hasContact":true,"emailKey":"E1"},
+    {"creatorId":"C02","name":"Mika","platform":"TikTok","region":"US","language":"en","skinTone":"S2","gender":"F","followers":100000,"avgViews":81000,"hasContact":true,"emailKey":null},
+    {"creatorId":"C03","name":"Luna Outdoors","platform":"TikTok","region":"US","language":"en","skinTone":"S2","gender":"M","followers":250000,"avgViews":81000,"hasContact":true,"emailKey":"E1"},
+    {"creatorId":"C04","name":"Kai","platform":"TikTok","region":"US","language":"en","skinTone":"S1","gender":"M","followers":700000,"avgViews":210000,"hasContact":false,"emailKey":null},
+    {"creatorId":"C05","name":"Ivy","platform":"TikTok","region":"US","language":"es","skinTone":"S3","gender":"F","followers":128000,"avgViews":99000,"hasContact":true,"emailKey":"E5"},
+    {"creatorId":"C06","name":"Jo","platform":"TikTok","region":"US","language":"en","skinTone":"S1","gender":"F","followers":155000,"avgViews":65000,"hasContact":true,"emailKey":"E6"},
+    {"creatorId":"C07","name":"Leo","platform":"TikTok","region":"US","language":"en","skinTone":"S3","gender":"M","followers":140000,"avgViews":56000,"hasContact":true,"emailKey":"E7"},
+    {"creatorId":"C08","name":"Luna Lab","platform":"TikTok","region":"GB","language":"en","skinTone":"S2","gender":"F","followers":90000,"avgViews":32000,"hasContact":true,"emailKey":"E8"},
+    {"creatorId":"C09","name":"Finn","platform":"YouTube","region":"US","language":"en","skinTone":"S1","gender":"M","followers":170000,"avgViews":88000,"hasContact":true,"emailKey":"E9"}
+  ],
+  "projects": [
+    {"projectId":"P01","expired":false,"history":{"C06":"queued","C07":"sent"}},
+    {"projectId":"P02","expired":true,"history":{}}
+  ],
+  "threads": [
+    {"threadId":"T01","currency":"USD","deliverables":[{"deliverableId":"V1"},{"deliverableId":"V2"}]},
+    {"threadId":"T02","currency":"USD","deliverables":[{"deliverableId":"V3"},{"deliverableId":"V4"}]}
+  ],
+  "requests": [
+    {"requestId":"S01","tool":"screen_creators","params":{"region":"US","followerMin":100000}},
+    {"requestId":"I01","tool":"plan_invite_batch","fromScreen":"S01","params":{"projectId":"P01"}},
+    {"requestId":"I02","tool":"plan_invite_batch","params":{"projectId":"P02","creatorIds":["C05"]}},
+    {"requestId":"T01_check","tool":"draft_negotiation","params":{"threadId":"T01","negotiationItems":[{"deliverableId":"V1","amountMinor":25000},{"deliverableId":"V2","amountMinor":15000}]}},
+    {"requestId":"T02_check","tool":"draft_negotiation","params":{"threadId":"T02","negotiationItems":[{"deliverableId":"V3","amountMinor":12000}]}},
+    {"requestId":"E01","tool":"plan_invite_batch","params":{"creatorIds":["C01"]}},
+    {"requestId":"E02","tool":"screen_creators","params":"{\"region\":"},
+    {"requestId":"E03","tool":"screen_creators","params":{"region":"CA"}},
+    {"requestId":"E04","tool":"screen_creators","params":{"region":"FR"}},
+    {"requestId":"E05","tool":"screen_creators","params":{"region":"JP"}},
+    {"requestId":"S02","tool":"screen_creators","params":{"mode":"keyword","aiQuery":"luna"}}
+  ],
+  "mockHttp": [
+    {"tool":"screen_creators","params":{"region":"CA"},"status":429,"retryAfter":30},
+    {"tool":"screen_creators","params":{"region":"FR"},"status":401},
+    {"tool":"screen_creators","params":{"region":"JP"},"status":403}
+  ],
+  "receipts": [
+    {"batchId":"B07","row":1,"creatorId":"C01","status":"queued"},
+    {"batchId":"B07","row":2,"creatorId":"C02","status":"skipped","reason":"no_email"},
+    {"batchId":"B07","row":3,"creatorId":"C03","status":"duplicate","reason":"duplicate_email"},
+    {"batchId":"B08","row":1,"creatorId":"C05","status":"failed","reason":"drain_budget_exceeded"}
+  ]
+}
